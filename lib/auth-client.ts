@@ -1,7 +1,8 @@
 import { createAuthClient } from "better-auth/react";
+import { env } from "@/configs/env";
 
 const authClient = createAuthClient({
-    baseURL: process.env.NEXT_PUBLIC_BACKKEND_URL,
+    baseURL: env.NEXT_PUBLIC_BETTER_AUTH_BASE_URL,
     fetchOptions: {
         credentials: 'include'
     }

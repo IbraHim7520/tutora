@@ -5,7 +5,7 @@ const DashboardHomePage = () => {
     
     return (
         <>
-        <Profile />
+        <p>Admin dashboard home page</p>
         </>
     );
 };

@@ -15,13 +15,14 @@ import {
   UserStar,
   Star,
   MonitorCog,
-  SquarePen
+  SquarePen,
+  StarsIcon,
+  MonitorCloud
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { UserSession } from "@/Utils/clientSideSession";
 import CustomLoader from "@/components/CustomLoading";
 import Link from "next/link";
-import Image from "next/image";
 
 interface DashboardLayoutProps {
   admin: React.ReactNode;
@@ -33,8 +34,12 @@ interface DashboardLayoutProps {
 const adminRoutes = [
     {title: "Profile" , path: "/dashboard" , icon: <CircleUser size={20}/>},
     {title: "Categories", path: "/dashboard/categories" , icon: <ChartBarStacked size={20}/>},
-    {title: "Manage Bookings" , path: "/dashboard/manage-bookings", icon: <BookmarkCheck size={20}/>},
-    {title: "Manage Users", path: "/dashboard/manage-users", icon: <Users size={20}/>},
+    {title: "Bookings" , path: "/dashboard/manage-bookings", icon: <BookmarkCheck size={20}/>},
+    {title: "Users Management", path: "/dashboard/manage-users", icon: <Users size={20}/>},
+
+    {title: "Tutors Management", path: "/dashboard/manage-tutors", icon: <Users size={20}/>},
+    {title: "Sessions Management", path: "/dashboard/manage-sessions", icon: <MonitorCloud size={20}/>},
+    {title: "Reviews Management", path: "/dashboard/manage-reviews", icon: <StarsIcon size={20}/>},
 ]
 
 const teacherRoutes = [
@@ -53,7 +58,8 @@ const studentRoutes = [
 const DashboardLayout = ({ admin, student, teacher }: DashboardLayoutProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const {user , isPending} = UserSession();
-   
+    
+    const role = user?.role
     if(isPending){
         return(
             <CustomLoader/>
@@ -84,7 +90,7 @@ const DashboardLayout = ({ admin, student, teacher }: DashboardLayoutProps) => {
             <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-[2px] px-4 mb-4">Overview</p>
             
             {
-                user?.role === "ADMIN" ?
+                role === "ADMIN" ?
                 adminRoutes.map((admRoute, idx)=> <div key={idx}>
                     <Link href={admRoute.path} key={idx} className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl hover:bg-white/5 hover:text-white transition-all">
                        {admRoute.icon}
@@ -92,7 +98,7 @@ const DashboardLayout = ({ admin, student, teacher }: DashboardLayoutProps) => {
                       </Link>
                 </div> )
                 :
-                user?.role === "TEACHER" ? teacherRoutes.map((techRoute, idx)=> <div key={idx} >
+                role === "TEACHER" ? teacherRoutes.map((techRoute, idx)=> <div key={idx} >
                       <Link href={techRoute.path} key={idx} className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl hover:bg-white/5 hover:text-white transition-all">
                        {techRoute.icon}
                   {techRoute.title}

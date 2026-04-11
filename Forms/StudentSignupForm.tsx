@@ -8,6 +8,7 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
+import { uploadImage } from "@/Utils/uploadImage";
 
 const StudentSignupForm = () => {
   const { register, handleSubmit, reset, watch } = useForm<IStudentSignupForm>();
@@ -31,17 +32,7 @@ const StudentSignupForm = () => {
     }
   }, [watchImage]);
 
-  const uploadImageToCloudinary = async (imageFile: File) => {
-    const formData = new FormData();
-    formData.append("image", imageFile);
-    formData.append("upload_preset", "tutora");
-    const response = await fetch(`${process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_API}`, {
-      method: "POST",
-      body: formData,
-    });
-    const data: { secure_url: string } = await response.json();
-    return data.secure_url;
-  };
+
 
   const onSubmit = async (data: IStudentSignupForm) => {
     setLoading(true);
@@ -53,7 +44,7 @@ const StudentSignupForm = () => {
 
       let imageURL = "";
       if (data.image && data.image.length > 0) {
-        imageURL = await uploadImageToCloudinary(data.image[0]);
+        imageURL = await uploadImage(data.image[0]);
       }
 
       const signupResponse = await authClient.signUp.email({
