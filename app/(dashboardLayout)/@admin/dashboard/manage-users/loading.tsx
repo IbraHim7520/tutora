@@ -1,6 +1,8 @@
+import CustomLoader from "@/components/CustomLoading";
+
 const loading = () => {
   return (
-    <div>Loading...</div>
+    <CustomLoader />
   )
 }
 
