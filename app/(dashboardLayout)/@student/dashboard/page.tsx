@@ -1,5 +1,4 @@
-import StudentProfile from "@/components/StudentProfile";
-import { cookies } from "next/headers";
+
 
 const page = async() => {
     

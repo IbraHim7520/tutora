@@ -14,6 +14,7 @@ export interface ISignupTutorForm {
     password:string,
     ConfirmPassword?:string,
     image?:string ,
+    
     designation:string,
     degree:string,
     experience:string,
