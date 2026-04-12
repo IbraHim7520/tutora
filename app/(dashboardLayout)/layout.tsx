@@ -44,8 +44,7 @@ const adminRoutes = [
 
 const teacherRoutes = [
     {title: "Profile" , path: "/dashboard" , icon: <CircleUser size={20}/>},
-    {title: "Create Session", path: "/dashboard/create-sessions" , icon: <SquarePen size={20}/>},
-    {title: "Manage Sessions" , path: "/dashboard/my-sessions", icon: <MonitorCog size={20}/>},
+    {title: "Session Management", path: "/dashboard/create-sessions" , icon: <SquarePen size={20}/>},
     {title: "Ratings & Reviews", path: "/dashboard/ratings", icon: <Star size={20}/>},
 ]
 
