@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { Users, Search, SlidersHorizontal } from "lucide-react";
-import TutorCard from "@/components/TutorCard";
 
 const TutorPage = () => {
   const [allTutors, setAllTutors] = useState<any[]>([]);
@@ -115,9 +114,7 @@ const TutorPage = () => {
           </div>
         ) : filteredTutors.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filteredTutors.map((tutor) => (
-              <TutorCard key={tutor?.id} tutor={tutor} />
-            ))}
+           
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border-2 border-dashed border-gray-200 text-center">

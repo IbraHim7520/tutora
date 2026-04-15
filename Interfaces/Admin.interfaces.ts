@@ -1,4 +1,4 @@
-import { CategoryStatus, RequestStatus, UserRole, UserStatus } from "./enums"
+import { CategoryStatus, RequestStatus, SessionStatus, UserRole, UserStatus } from "./enums"
 
 export interface IAdminGetCategory{
     id:string,
@@ -44,6 +44,30 @@ export interface IAdminGetTutorsData {
         status:UserStatus,
         createdAt:string,
         updatedAt:string
+    }
+
+}
+
+
+export interface IAdminGetAllSessions {
+    id: string,
+    title: string,
+    description: string,
+    date: string,
+    fromTime: string,
+    toTime: string,
+    sessionFee: number,
+    status: SessionStatus,
+    categoryId: string,
+    tutorId: string,
+    createdAt: string,
+    updatedAt: string,
+    tutor: {
+        user:{
+            name:string,
+            email:string,
+            image:string
+        }
     }
 
 }
